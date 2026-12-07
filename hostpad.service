@@ -1,0 +1,17 @@
+# sudo cp hostpad.service /etc/systemd/system/ && sudo systemctl enable --now hostpad
+[Unit]
+Description=HostPad
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/hostpad
+ExecStart=/usr/bin/node server.js
+Environment=PORT=8080
+Environment=HOSTPAD_BASE_DOMAIN=apps.example.com
+Restart=always
+User=hostpad
+KillMode=control-group
+TimeoutStopSec=20
+
+[Install]
+WantedBy=multi-user.target

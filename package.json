@@ -1,0 +1,13 @@
+{
+  "name": "hostpad",
+  "version": "1.0.0",
+  "description": "Self-hosted Render-style platform: host websites, web services, bots, workers and cron jobs from one dashboard. Zero dependencies, no paid tiers.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/smoke.js"
+  },
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "private": true
+}

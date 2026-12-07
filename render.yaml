@@ -1,0 +1,21 @@
+# One-click deploy of HostPad itself on Render.com (Blueprint).
+# Needs a paid instance + persistent disk, because HostPad stores deploys on disk.
+services:
+  - type: web
+    name: hostpad
+    runtime: docker
+    plan: starter
+    healthCheckPath: /healthz
+    disk:
+      name: hostpad-data
+      mountPath: /data
+      sizeGB: 10
+    envVars:
+      - key: HOSTPAD_ADMIN_USER
+        value: admin
+      - key: HOSTPAD_ADMIN_PASSWORD
+        sync: false        # you will be asked for this on first deploy
+      - key: HOSTPAD_BASE_DOMAIN
+        sync: false        # e.g. apps.yourdomain.com  (wildcard DNS *.apps.yourdomain.com -> this service)
+      - key: HOSTPAD_PUBLIC_SCHEME
+        value: https
